@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* "inline" keeps var(--accent) live, so it follows the nearest data-format. */
+@theme inline {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-ink: #15130f;
+  --color-soft: #625d54;
+  --color-line: #dcd8d0;
+  --color-wash: #f5f3ef;
+  --color-bad: #b3140c;
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-deep: var(--accent-deep);
+}
+
+/* Film is lit by tungsten, song by daylight: the two colour temperatures on any set. */
+[data-format="film"] {
+  --accent: #ff6b6b;
+  --on-accent: #15130f;
+  --accent-deep: #a83c00;
+}
+[data-format="song"] {
+  --accent: #00615c;
+  --on-accent: #ffffff;
+  --accent-deep: #002ac1;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+@layer base {
+  button,
+  label:has(input),
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Archivo has a width axis, so one font covers both poster lettering and body text. */
+@utility poster {
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+@utility wide {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.field {
+  transition: background-color 450ms ease, color 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

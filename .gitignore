@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+
+# secrets: never commit real keys
+.env*
+!.env.example
+
+# personal study notes, not part of the submission
+STUDY_GUIDE.md
